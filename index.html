@@ -22,7 +22,7 @@
       <span class="brand-type">NEXO <strong>FORMATIVO</strong><small>CONHECIMENTO E CONSULTA</small></span>
     </a>
     <nav aria-label="Navegação principal" class="navigation">
-      <a href="#acervo">Acervo normativo</a>
+      <a href="#areas">Áreas temáticas</a><a href="#acervo">Acervo normativo</a>
       <a href="#atualizacoes">Atualizações</a>
       <a href="#sobre">Sobre o Nexo</a>
     </nav>
@@ -49,6 +49,7 @@
   <section class="intro-bar" aria-label="Características do acervo">
     <div class="container intro-grid"><span><span class="intro-symbol">01</span> Fontes normativas identificadas</span><span><span class="intro-symbol">02</span> Organização por assunto</span><span><span class="intro-symbol">03</span> Consulta aberta e gratuita</span></div>
   </section>
+  <section class="section" id="areas" aria-labelledby="areas-title"><div class="container"><span class="section-kicker">NAVEGAÇÃO POR ASSUNTO</span><h2 id="areas-title">Áreas temáticas</h2><p>Escolha uma área para consultar suas referências normativas.</p><div id="area-grid" class="area-grid" aria-live="polite"></div></div></section>
   <section class="section section-acervo" id="acervo" aria-labelledby="catalog-title">
     <div class="container">
       <div class="section-head"><div><span class="section-kicker">BIBLIOTECA NORMATIVA</span><h2 id="catalog-title">Encontre a referência<br>que você procura.</h2><p>Pesquise pelo título, número, órgão emissor, assunto ou conteúdo da síntese. Confira sempre a versão oficial do documento.</p></div><div class="section-badge" id="counter-hero" aria-live="polite"><strong>—</strong><span>fichas disponíveis</span></div></div>
@@ -59,7 +60,7 @@
           <label class="field" for="orgao"><span>Órgão emissor</span><select id="orgao" name="orgao"><option value="">Todos os órgãos</option></select></label>
           <label class="field" for="situacao"><span>Situação normativa</span><select id="situacao" name="situacao"><option value="">Todas as situações</option></select></label><button type="button" class="reset" id="reset">Limpar filtros</button>
         </form>
-        <div class="catalog-toolbar"><div><strong id="result-count" aria-live="polite">Carregando catálogo…</strong><span id="filter-note">Registros com publicação editorial autorizada</span></div><label class="sort-label" for="sort">Ordenação <select id="sort"><option value="id">Número da ficha</option><option value="titulo">Título A–Z</option><option value="data">Data do ato (mais recente)</option></select></label></div>
+        <div class="catalog-toolbar"><div><strong id="result-count" aria-live="polite">Carregando catálogo…</strong><span id="filter-note">Referências com consulta editorial autorizada</span></div><label class="sort-label" for="sort">Ordenação <select id="sort"><option value="id">Número da ficha</option><option value="titulo">Título A–Z</option><option value="data">Data do ato (mais recente)</option></select></label></div>
         <div id="results" class="results" aria-live="polite"><div class="loading">Carregando referências autorizadas…</div></div>
         <div class="pagination"><span id="page-summary"></span><button type="button" class="load-more" id="more" hidden>Mostrar mais referências <span aria-hidden="true">↓</span></button></div>
       </div>
