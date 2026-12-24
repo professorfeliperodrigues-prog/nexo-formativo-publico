@@ -31,12 +31,13 @@ function render(){const root=el('results');root.replaceChildren();const rows=sta
  el('page-summary').textContent=`Exibindo ${rows.length} de ${state.filtered.length}`;
  el('more').hidden=state.count>=state.filtered.length;
 }
+function renderAreas(){const root=el('area-grid');root.replaceChildren();for(const area of unique(state.all.flatMap(r=>r.areas))){const b=child('button','area-card');b.type='button';const count=state.all.filter(r=>r.areas.includes(area)).length;b.append(child('strong','',area),child('span','',count+' referências · Consultar →'));b.addEventListener('click',()=>{el('filters').reset();Object.assign(state,{query:'',area,orgao:'',situacao:'',sort:'id'});el('area').value=area;el('sort').value='id';refresh();el('acervo').scrollIntoView();el('search').focus({preventScroll:true});});root.append(b);}}
 async function load(){
  try{
   const response=await fetch('./data/normas-publicas.json',{cache:'no-store'});if(!response.ok)throw new Error(`HTTP ${response.status}`);
   const data=await response.json();if(!Array.isArray(data.fichas)||data.total!==data.fichas.length)throw new Error('Catálogo incompleto');
   state.all=data.fichas;el('update-total').textContent=String(data.total);el('update-date').textContent=/^\d{4}-\d{2}-\d{2}$/.test(data.geradoEm)?data.geradoEm.split('-').reverse().join('/'):'Não informada';el('update-status').textContent='Extrato carregado. Sincronização automática do portal ainda não habilitada.';populate('area',unique(data.areas||state.all.flatMap(r=>r.areas)));populate('orgao',unique(state.all.map(r=>r.emissor)));populate('situacao',unique(state.all.map(r=>statusGroup(r.situacao))));
-  el('counter-hero').querySelector('strong').textContent=String(state.all.length);refresh();
+  el('counter-hero').querySelector('strong').textContent=String(state.all.length);renderAreas();refresh();
  }catch(e){el('results').replaceChildren(child('div','error','Não foi possível carregar o catálogo. A versão estática precisa ser aberta por um servidor HTTP (como GitHub Pages), não diretamente como arquivo local.'));el('result-count').textContent='Acervo indisponível';el('update-status').textContent='Não foi possível verificar o extrato.';console.error('Nexo: catálogo indisponível',e);}
 }
 el('filters').addEventListener('submit',(e)=>e.preventDefault());
