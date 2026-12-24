@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="color-scheme" content="light" />
+  <meta name="theme-color" content="#0B2442" />
+  <meta name="description" content="Consulta independente e gratuita de referências normativas relacionadas à educação, organizadas por área e fonte oficial." />
+  <meta name="robots" content="noindex,nofollow" />
+  <title>Nexo Formativo — Legislação educacional em um só lugar</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="stylesheet" href="assets/styles.css" />
+  <script defer src="assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<div class="site-wrap">
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="#inicio" aria-label="Nexo Formativo — início">
+      <span class="brand-mark" aria-hidden="true">N</span>
+      <span class="brand-type">NEXO <strong>FORMATIVO</strong><small>CONHECIMENTO E CONSULTA</small></span>
+    </a>
+    <nav aria-label="Navegação principal" class="navigation">
+      <a href="#acervo">Acervo normativo</a>
+      <a href="#atualizacoes">Atualizações</a>
+      <a href="#sobre">Sobre o Nexo</a>
+    </nav>
+    <a class="header-cta" href="#acervo">Consultar normas <span aria-hidden="true">↗</span></a>
+  </div>
+</header>
+<main id="conteudo">
+  <section class="hero" id="inicio" aria-labelledby="hero-title">
+    <div class="container hero-layout">
+      <div class="hero-copy">
+        <span class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> CONHECIMENTO QUE CONECTA</span>
+        <h1 id="hero-title">Legislação educacional,<br><em>em um só lugar.</em></h1>
+        <p>Uma biblioteca de referências normativas para quem pesquisa, estuda e atua na educação. Encontre documentos, compreenda seus assuntos e consulte as fontes de origem.</p>
+        <div class="hero-actions"><a class="button button-light" href="#acervo">Explorar acervo <span aria-hidden="true">↗</span></a><a class="button button-ghost" href="#sobre">Conhecer o projeto</a></div>
+        <div class="hero-footnote"><span class="hero-dot" aria-hidden="true"></span> Iniciativa particular, gratuita e independente</div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-orbit orbit-a"></div><div class="art-orbit orbit-b"></div><div class="art-orbit orbit-c"></div>
+        <div class="art-center"><div class="art-lines"><span></span><span></span><span></span><span></span></div><div class="art-monogram">N</div></div>
+        <span class="art-tag art-tag-one">EDUCAÇÃO</span><span class="art-tag art-tag-two">NORMAS</span>
+      </div>
+    </div>
+  </section>
+  <section class="intro-bar" aria-label="Características do acervo">
+    <div class="container intro-grid"><span><span class="intro-symbol">01</span> Fontes normativas identificadas</span><span><span class="intro-symbol">02</span> Organização por assunto</span><span><span class="intro-symbol">03</span> Consulta aberta e gratuita</span></div>
+  </section>
+  <section class="section section-acervo" id="acervo" aria-labelledby="catalog-title">
+    <div class="container">
+      <div class="section-head"><div><span class="section-kicker">BIBLIOTECA NORMATIVA</span><h2 id="catalog-title">Encontre a referência<br>que você procura.</h2><p>Pesquise pelo título, número, órgão emissor, assunto ou conteúdo da síntese. Confira sempre a versão oficial do documento.</p></div><div class="section-badge" id="counter-hero" aria-live="polite"><strong>—</strong><span>fichas disponíveis</span></div></div>
+      <div class="catalog-panel">
+        <form class="filters" id="filters" role="search" autocomplete="off">
+          <label class="field field-search" for="search"><span>Pesquisar no acervo</span><div class="input-wrap"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.7"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><input id="search" name="search" type="search" placeholder="Ex.: educação infantil, LDB, 504/2026..." /></div></label>
+          <label class="field" for="area"><span>Área temática</span><select id="area" name="area"><option value="">Todas as áreas</option></select></label>
+          <label class="field" for="orgao"><span>Órgão emissor</span><select id="orgao" name="orgao"><option value="">Todos os órgãos</option></select></label>
+          <button type="button" class="reset" id="reset">Limpar filtros</button>
+        </form>
+        <div class="catalog-toolbar"><div><strong id="result-count" aria-live="polite">Carregando catálogo…</strong><span id="filter-note">Registros com publicação editorial autorizada</span></div><label class="sort-label" for="sort">Ordenação <select id="sort"><option value="id">Número da ficha</option><option value="titulo">Título A–Z</option><option value="data">Data do ato (mais recente)</option></select></label></div>
+        <div id="results" class="results" aria-live="polite"><div class="loading">Carregando referências autorizadas…</div></div>
+        <div class="pagination"><span id="page-summary"></span><button type="button" class="load-more" id="more" hidden>Mostrar mais referências <span aria-hidden="true">↓</span></button></div>
+      </div>
+      <p class="after-note">As fichas são referências informativas. A classificação do estado normativo não substitui a verificação de vigência e de eventuais alterações em fontes oficiais.</p>
+    </div>
+  </section>
+  <section class="section updates" id="atualizacoes" aria-labelledby="updates-title"><div class="container"><span class="section-kicker">TRANSPARÊNCIA EDITORIAL</span><h2 id="updates-title">Central de Atualizações</h2><div class="updates-grid"><div class="updates-card"><span class="mini-label">CATÁLOGO DISPONÍVEL</span><strong id="update-total">—</strong><p>Referências autorizadas no extrato publicado.</p></div><div class="updates-card"><span class="mini-label">DATA DO EXTRATO</span><strong id="update-date">—</strong><p id="update-status" role="status">Aguardando leitura do catálogo.</p></div></div><p class="after-note">O monitoramento da base privada não implica publicação automática. Novas fichas e revisões dependem de autorização editorial. A data do extrato não certifica a vigência das normas.</p></div></section>
+  <section class="section about" id="sobre" aria-labelledby="about-title"><div class="container about-grid"><div><span class="section-kicker">SOBRE O PROJETO</span><h2 id="about-title">Clareza para pesquisar.<br>Critério para compreender.</h2></div><div><p>O Nexo Formativo é uma iniciativa particular e independente, voltada à organização de referências legais, normativas e educacionais para estudo, consulta e formação.</p><p>Não representa órgãos públicos, não emite orientações oficiais, não substitui o texto das normas e não presta consultoria individualizada sobre processos administrativos.</p><a href="#acervo" class="inline-link">Voltar ao catálogo <span aria-hidden="true">↗</span></a></div></div></section>
+</main>
+<footer class="site-footer"><div class="container footer-grid"><div><div class="footer-brand">NEXO <strong>FORMATIVO</strong></div><p>Educação, conhecimento e consulta.</p></div><div class="footer-detail"><p>Projeto particular, gratuito, independente e não oficial.</p><p>Referências de consulta: confira a íntegra e a vigência nas fontes de origem.</p><p class="preview-warning">PRÉVIA TÉCNICA V4.0 · NÃO PUBLICADA NO DOMÍNIO OFICIAL</p></div></div></footer>
+</div>
+</body>
+</html>
