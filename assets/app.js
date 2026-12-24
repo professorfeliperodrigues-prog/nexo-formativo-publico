@@ -1,13 +1,13 @@
 "use strict";
 const el = (id)=>document.getElementById(id);
-const state = { all:[],filtered:[],count:12,query:'',area:'',orgao:'',sort:'id' };
+const state = { all:[],filtered:[],count:12,query:'',area:'',orgao:'',situacao:'',sort:'id' };
 const esc=(s)=>String(s??'');
 const normalize=(s)=>esc(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('pt-BR');
 function child(tag,cls,txt){const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=esc(txt);return n;}
 function safeUrl(raw){try{const u=new URL(raw);return u.protocol==='https:' && !['drive.google.com','docs.google.com'].includes(u.hostname)?u.href:null;}catch{return null;}}
 function unique(xs){return [...new Set(xs.filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt-BR'));}
 function populate(id,values){const s=el(id);for(const v of values){const o=document.createElement('option');o.value=v;o.textContent=v;s.append(o);}}
-function match(r){const haystack=normalize([r.id,r.titulo,r.emissor,r.sintese,r.dispositivos,r.situacao,r.recorte,...r.areas].join(' '));return(!state.query||haystack.includes(normalize(state.query)))&&(!state.area||r.areas.includes(state.area))&&(!state.orgao||r.emissor===state.orgao);}
+function match(r){const haystack=normalize([r.id,r.titulo,r.emissor,r.sintese,r.dispositivos,r.situacao,r.recorte,...r.areas].join(' '));return(!state.query||haystack.includes(normalize(state.query)))&&(!state.area||r.areas.includes(state.area))&&(!state.orgao||r.emissor===state.orgao)&&(!state.situacao||r.situacao===state.situacao);}
 function sortRows(a,b){if(state.sort==='titulo')return a.titulo.localeCompare(b.titulo,'pt-BR');if(state.sort==='data'){
   const d=(r)=>{const m=esc(r.data).match(/^(\d{2})\/(\d{2})\/(\d{4})$/);return m?`${m[3]}-${m[2]}-${m[1]}`:'0000';};
   return d(b).localeCompare(d(a))||a.id.localeCompare(b.id);
@@ -34,7 +34,7 @@ async function load(){
  try{
   const response=await fetch('./data/normas-publicas.json',{cache:'no-store'});if(!response.ok)throw new Error(`HTTP ${response.status}`);
   const data=await response.json();if(!Array.isArray(data.fichas)||data.total!==data.fichas.length)throw new Error('Catálogo incompleto');
-  state.all=data.fichas;el('update-total').textContent=String(data.total);el('update-date').textContent=/^\d{4}-\d{2}-\d{2}$/.test(data.geradoEm)?data.geradoEm.split('-').reverse().join('/'):'Não informada';el('update-status').textContent='Extrato carregado. Sincronização automática do portal ainda não habilitada.';populate('area',unique(data.areas||state.all.flatMap(r=>r.areas)));populate('orgao',unique(state.all.map(r=>r.emissor)));
+  state.all=data.fichas;el('update-total').textContent=String(data.total);el('update-date').textContent=/^\d{4}-\d{2}-\d{2}$/.test(data.geradoEm)?data.geradoEm.split('-').reverse().join('/'):'Não informada';el('update-status').textContent='Extrato carregado. Sincronização automática do portal ainda não habilitada.';populate('area',unique(data.areas||state.all.flatMap(r=>r.areas)));populate('orgao',unique(state.all.map(r=>r.emissor)));populate('situacao',unique(state.all.map(r=>r.situacao)));
   el('counter-hero').querySelector('strong').textContent=String(state.all.length);refresh();
  }catch(e){el('results').replaceChildren(child('div','error','Não foi possível carregar o catálogo. A versão estática precisa ser aberta por um servidor HTTP (como GitHub Pages), não diretamente como arquivo local.'));el('result-count').textContent='Acervo indisponível';el('update-status').textContent='Não foi possível verificar o extrato.';console.error('Nexo: catálogo indisponível',e);}
 }
@@ -42,7 +42,8 @@ el('filters').addEventListener('submit',(e)=>e.preventDefault());
 el('search').addEventListener('input',(e)=>{state.query=e.target.value;refresh();});
 el('area').addEventListener('change',(e)=>{state.area=e.target.value;refresh();});
 el('orgao').addEventListener('change',(e)=>{state.orgao=e.target.value;refresh();});
+el('situacao').addEventListener('change',(e)=>{state.situacao=e.target.value;refresh();});
 el('sort').addEventListener('change',(e)=>{state.sort=e.target.value;refresh();});
-el('reset').addEventListener('click',()=>{el('filters').reset();state.query='';state.area='';state.orgao='';state.sort='id';el('sort').value='id';refresh();el('search').focus();});
+el('reset').addEventListener('click',()=>{el('filters').reset();state.query='';state.area='';state.orgao='';state.situacao='';state.sort='id';el('sort').value='id';refresh();el('search').focus();});
 el('more').addEventListener('click',()=>{state.count+=12;render();});
 load();
