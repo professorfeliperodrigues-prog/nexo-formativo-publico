@@ -6,3 +6,5 @@
 /* V4: filtros responsivos e navegação acessível */
 @media(min-width:1021px){.filters{grid-template-columns:minmax(220px,2fr) repeat(3,minmax(130px,1fr));}.reset{grid-column:1/-1;justify-self:start}}
 :focus-visible{outline:3px solid #1765c1;outline-offset:4px} .norm-card{overflow-wrap:anywhere}.field select{min-width:0;width:100%}
+
+#areas{background:#f4f8fc} .area-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;margin-top:28px}.area-card{font:inherit;display:flex;flex-direction:column;gap:12px;text-align:left;padding:22px;border:1px solid #d3e1ee;border-radius:12px;background:#fff;color:#0b2442;cursor:pointer;min-height:110px}.area-card strong{font-size:16px;line-height:1.4}.area-card span{font-size:12px;color:#1b5ea0}.area-card:hover{border-color:#1765c1;background:#edf4fb}.navigation{flex-wrap:wrap}
